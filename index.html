@@ -411,32 +411,11 @@ if(window.claude&&claude.use){
   claude.use("user").then(function(u){if(u&&u.isOwner())$("openadm").classList.add("on")}).catch(function(){});
   claude.use("artifact").then(function(a){art=a}).catch(function(){});
 }
+/* ===== LOGIN REMOVED ===== */
+document.body.classList.remove("locked");
+var gate=document.getElementById("gate");
+if(gate) gate.style.display="none";
 
-/* ===== LOGIN (Firebase) ===== */
-var FIREBASE_CONFIG={apiKey:"AIzaSyA-Az8MfdLEu8MwxzoKoFMyWdOgHKvf57g",authDomain:"glofly-c5d82.firebaseapp.com",projectId:"glofly-c5d82",appId:"1:934459751527:web:9591483d6ec68217e0e8c2"};
-(function(){
-  var g=function(i){return document.getElementById(i)},conf=null,err=function(m){g("gerr").textContent=m||""};
-  g("gname").textContent="Welcome to "+S.shop.name;
-  var PHONE=false; /* mobile OTP ko baad me on karne ke liye true karo (Firebase billing chahiye) */
-  if(!PHONE){g("tph").parentNode.style.display="none";g("pph").style.display="none";g("pgo").style.display=""}
-  if(FIREBASE_CONFIG.apiKey==="YOUR_API_KEY"||!window.firebase){err("Login is not set up yet. Add your Firebase details (see SETUP.md).");return}
-  firebase.initializeApp(FIREBASE_CONFIG);var auth=firebase.auth();auth.useDeviceLanguage();
-  try{DB=firebase.firestore();loadRemote()}catch(e){}
-  function done(u){document.body.classList.remove("locked");if((u.email||"").toLowerCase()===ADMIN_EMAIL)$("openadm").classList.add("on");var w=document.getElementById("who");if(w){w.innerHTML="Signed in as "+esc(u.email||u.phoneNumber||"")+' · <a href="#" id="so">Sign out</a>';document.getElementById("so").onclick=function(e){e.preventDefault();auth.signOut().then(function(){location.reload()})}}if(u.phoneNumber){var m=document.getElementById("m");if(m)m.value=u.phoneNumber.replace("+91","")}}
-  auth.onAuthStateChanged(function(u){if(u)done(u)});
-  g("tph").onclick=function(){g("tph").className="on";g("tgo").className="";g("pph").style.display="";g("pgo").style.display="none";err()};
-  g("tgo").onclick=function(){g("tgo").className="on";g("tph").className="";g("pph").style.display="none";g("pgo").style.display="";err()};
-  if(PHONE)window.__rv=new firebase.auth.RecaptchaVerifier("gsend",{size:"invisible"});
-  g("gsend").onclick=function(){
-    err();
-    if(conf){var c=g("gotp").value.trim();if(!/^\d{6}$/.test(c))return err("Enter the 6-digit OTP");
-      return conf.confirm(c).catch(function(){err("Wrong OTP. Please try again.")})}
-    var n=g("gph").value.trim();if(!/^\d{10}$/.test(n))return err("Enter a valid 10-digit mobile number");
-    g("gsend").disabled=true;
-    auth.signInWithPhoneNumber("+91"+n,window.__rv).then(function(r){conf=r;g("gotpw").style.display="";g("gsend").textContent="Verify OTP";g("gsend").disabled=false}).catch(function(e){g("gsend").disabled=false;err("Could not send OTP: "+(e.code||e.message))});
-  };
-  g("ggo").onclick=function(){err();auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){err("Google sign-in failed: "+(e.code||e.message))})};
-})();
 </script>
 
 
